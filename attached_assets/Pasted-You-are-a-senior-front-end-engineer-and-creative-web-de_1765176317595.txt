@@ -1,0 +1,95 @@
+You are a senior front-end engineer and creative web developer.
+
+Build a fully animated, professional portfolio website using:
+- Next.js (App Router)
+- TypeScript
+- Three.js (for 3D background/objects)
+- Barba.js (for smooth page transitions)
+- GSAP (for animations)
+- Tailwind CSS (for styling)
+
+THEME:
+Create a “Gen-Z dark rave” theme:
+- Background: black / deep charcoal
+- Accent colors: neon purple, electric blue, hot pink, lime green
+- Glow effects, gradient lines, soft blur, subtle grain
+- Glassmorphism cards
+- Cyberpunk / futuristic aesthetic
+- Micro-interactions and hover animations
+
+PROJECT STRUCTURE:
+Generate clean, production-level project structure with:
+- /app (Next.js App Router)
+- /components
+- /sections
+- /lib
+- /styles
+- Proper TypeScript types
+- Dynamic imports for Three.js
+
+PAGES TO CREATE:
+
+1) HOME PAGE (/)
+HERO SECTION:
+- Fullscreen canvas using Three.js with:
+  - Floating particles or abstract 3D geometry
+  - Slow camera movement
+- Center content:
+  - Name text with glitch effect
+  - Subtitle: “Creative Developer / 3D Web Engineer”
+  - CTA buttons: “View Work” and “Contact”
+
+ABOUT PAGE (/about)
+- Animated section reveal on scroll
+- Text sections:
+  - Short bio
+  - Education timeline (animated vertical timeline)
+  - Career goals
+- Custom cursor effect
+
+SKILLS PAGE (/skills)
+- Interactive skill orbs or cards
+- Categories:
+  - Frontend
+  - Backend
+  - Tools
+- Hover = neon glow effect
+
+PROJECTS PAGE (/projects)
+- Grid of project cards with:
+  - 3D tilt effect on hover
+  - Modal popup with full project details
+  - Tech stack badges
+
+EXPERIENCE PAGE (/experience)
+- Vertical timeline with glowing line
+- Company name, role, duration, responsibilities
+
+CONTACT PAGE (/contact)
+- Animated form fields
+- Submit button with loading animation
+- Social links with neon hover effect
+
+ANIMATION REQUIREMENTS:
+- Page transitions using Barba.js
+- Scroll animations using GSAP + ScrollTrigger
+- No blocking animations (must remain smooth)
+- Use requestAnimationFrame for Three.js loop
+
+PERFORMANCE:
+- Optimize for performance
+- Dynamic imports for heavy 3D parts
+- Lazy loading images/components
+
+NAVIGATION:
+- Floating navbar with blur background
+- Animated active link indicator
+
+DELIVERABLES:
+- Working Next.js project
+- Fully typed with TypeScript
+- Clean, scalable component structure
+- No placeholder garbage — use realistic, professional demo content
+
+QUALITY BAR:
+Treat this like a real-world portfolio of a high-end creative developer, not a basic student site.
