@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-night text-white font-body;
+  cursor: none;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.08), transparent 25%),
+    radial-gradient(circle at 80% 0%, rgba(96, 165, 250, 0.08), transparent 25%),
+    linear-gradient(120deg, rgba(34, 211, 238, 0.04), rgba(96, 165, 250, 0.08), rgba(168, 85, 247, 0.04));
+  background-size: 120% 120%;
+  animation: pulseGrid 18s ease infinite;
+}
+
+a {
+  @apply text-neon-cyan;
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-card;
+}
+
+.neon-border {
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  box-shadow:
+    0 0 20px rgba(96, 165, 250, 0.25),
+    0 0 60px rgba(168, 85, 247, 0.18);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 70%);
+  opacity: 0.35;
+  mix-blend-mode: screen;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.8;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(168, 85, 247, 0.65),
+    0 0 30px rgba(34, 211, 238, 0.55);
+}
+
+.button-neon {
+  @apply relative overflow-hidden rounded-full px-6 py-3 font-medium uppercase tracking-[0.12em];
+  background: radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.25), rgba(168, 85, 247, 0.22));
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  box-shadow: 0 10px 50px rgba(96, 165, 250, 0.35);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.button-neon::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(from 90deg, rgba(34, 211, 238, 0.5), rgba(168, 85, 247, 0.5), rgba(96, 165, 250, 0.4), rgba(34, 211, 238, 0.5));
+  transform: rotate(0deg);
+  animation: spin 6s linear infinite;
+  filter: blur(18px);
+  opacity: 0.35;
+}
+
+.button-neon span {
+  position: relative;
+  z-index: 1;
+}
+
+.button-neon:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(168, 85, 247, 0.35);
+  border-color: rgba(168, 85, 247, 0.7);
+}
+
+.button-neon:active {
+  transform: translateY(0);
+}
+
+.stroke-text {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+  color: transparent;
+}
+
+.tag {
+  @apply px-3 py-1 text-xs uppercase tracking-[0.2em] rounded-full bg-white/5 border border-white/10;
+}
+
+.neon-input {
+  @apply w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white transition-all;
+  box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.25);
+}
+
+.neon-input:focus {
+  outline: none;
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow:
+    0 0 15px rgba(34, 211, 238, 0.35),
+    inset 0 0 0 1px rgba(168, 85, 247, 0.45);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cursor-dot,
+.cursor-ring {
+  pointer-events: none;
+  position: fixed;
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #22d3ee 0%, rgba(34, 211, 238, 0.25) 60%, transparent 70%);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.7);
+  z-index: 50;
+}
+
+.cursor-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+  z-index: 49;
+}
+
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  mix-blend-mode: screen;
+  color: #22d3ee;
+  clip-path: polygon(0 2%, 100% 2%, 100% 32%, 0 32%);
+  animation: glitch 3s infinite;
+}
+
+.glitch::after {
+  color: #a855f7;
+  clip-path: polygon(0 68%, 100% 68%, 100% 100%, 0 100%);
+  animation: glitch 2.5s infinite;
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  30% {
+    transform: translate(-2px, 2px);
+  }
+  60% {
+    transform: translate(2px, -2px);
+  }
+  80% {
+    transform: translate(-1px, 1px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.blur-spot {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  filter: blur(100px);
+  opacity: 0.25;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.6), rgba(34, 211, 238, 0.6));
+}
+
+.card-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.glass:hover .card-veil {
+  opacity: 1;
+}
+
+.fade-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+}
+
+
