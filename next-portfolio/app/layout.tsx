@@ -4,14 +4,15 @@ import { ReactNode } from "react";
 import BarbaProvider from "../components/BarbaProvider";
 import NeonCursor from "../components/NeonCursor";
 import GlitchLoader from "../components/GlitchLoader";
+import Nav from "../components/Nav";
 import type { Metadata } from "next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 
 export const metadata: Metadata = {
-  title: "Kritam Kumari | Creative Developer",
-  description: "Cyberpunk-tinged interactive portfolio built with Next.js"
+  title: "KRITAM KUMARI | Portfolio",
+  description: "Aspiring BCA Graduate • Entry-Level Software Engineer"
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -22,8 +23,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="noise" aria-hidden />
         <GlitchLoader />
         <NeonCursor />
+        <Nav />
         <BarbaProvider>
-          <main data-barba="container" data-barba-namespace="page" className="relative">
+          <main data-barba="container" data-barba-namespace="page" className="relative pt-16">
             {children}
           </main>
         </BarbaProvider>

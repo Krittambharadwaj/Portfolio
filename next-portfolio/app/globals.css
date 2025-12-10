@@ -9,12 +9,47 @@
 body {
   @apply bg-night text-white font-body;
   cursor: none;
+  background-color: #0A0E12;
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.08), transparent 25%),
-    radial-gradient(circle at 80% 0%, rgba(96, 165, 250, 0.08), transparent 25%),
-    linear-gradient(120deg, rgba(34, 211, 238, 0.04), rgba(96, 165, 250, 0.08), rgba(168, 85, 247, 0.04));
+    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.12), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(96, 165, 250, 0.12), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(34, 211, 238, 0.08), transparent 30%),
+    linear-gradient(120deg, rgba(34, 211, 238, 0.06), rgba(96, 165, 250, 0.10), rgba(168, 85, 247, 0.06));
   background-size: 120% 120%;
   animation: pulseGrid 18s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+    cursor: auto;
+  }
+  
+  .grid-overlay,
+  .noise,
+  nav,
+  .glass,
+  .card-veil,
+  button {
+    display: none !important;
+  }
+  
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
 }
 
 a {

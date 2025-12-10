@@ -3,15 +3,36 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import profileData from "../../data/profile.json";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const skills = [
-  { label: "C / C++ / Python", vibe: "Logic + Performance" },
-  { label: "SQL", vibe: "Data Fluency" },
-  { label: "HTML / CSS", vibe: "UI Craft" },
-  { label: "Communication & Teamwork", vibe: "Collab Energy" }
+const skillCategories = [
+  {
+    title: "Languages",
+    skills: profileData.skills.languages,
+    color: "neon-cyan",
+    icon: "💻"
+  },
+  {
+    title: "Web",
+    skills: [...profileData.skills.web, "JS/TS (used in this portfolio)"],
+    color: "neon-blue",
+    icon: "🌐"
+  },
+  {
+    title: "Database",
+    skills: profileData.skills.database,
+    color: "neon-purple",
+    icon: "🗄️"
+  },
+  {
+    title: "Soft Skills",
+    skills: profileData.skills.softSkills,
+    color: "neon-cyan",
+    icon: "🤝"
+  }
 ];
 
 const Skills = () => {
@@ -46,18 +67,30 @@ const Skills = () => {
           </div>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {skills.map((skill, idx) => (
+          {skillCategories.map((category, idx) => (
             <div
-              key={skill.label}
+              key={category.title}
               ref={(el) => setRef(el, idx)}
               className="glass neon-border group relative overflow-hidden rounded-2xl p-5 transition-transform duration-500 hover:-translate-y-1 hover:shadow-neon"
             >
               <div className="card-veil" />
-              <div className="flex items-center justify-between">
-                <span className="text-lg font-semibold text-white">{skill.label}</span>
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">{category.icon}</span>
+                  <span className="text-lg font-semibold text-white">{category.title}</span>
+                </div>
                 <span className="h-2.5 w-2.5 rounded-full bg-neon-cyan shadow-neon transition-transform duration-500 group-hover:scale-125" />
               </div>
-              <p className="mt-2 text-sm text-white/60">{skill.vibe}</p>
+              <div className="flex flex-wrap gap-2 mt-3">
+                {category.skills.map((skill, skillIdx) => (
+                  <span
+                    key={skillIdx}
+                    className="tag text-xs"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
               <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/10">
                 <div className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-purple transition-transform duration-700 group-hover:scale-x-100" />
               </div>

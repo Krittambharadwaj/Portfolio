@@ -1,0 +1,43 @@
+{
+  "name": "KRITAM KUMARI",
+  "phone": "+91 83177 32871",
+  "email": "kritam730@gmail.com",
+  "location": "Rajendra Nagar, Patna",
+  "education": {
+    "degree": "Bachelor of Computer Applications",
+    "college": "Arcade Business College",
+    "expectedGraduation": "May",
+    "coursework": ["Data Structures", "Algorithms", "DBMS", "OOP"]
+  },
+  "objective": "Seeking an entry-level position in a fast-paced organization where I can employ my knowledge and skills to contribute to the organization's growth.",
+  "skills": {
+    "languages": ["C", "C++", "Python"],
+    "web": ["HTML", "CSS", "JavaScript", "TypeScript"],
+    "database": ["SQL"],
+    "softSkills": ["Problem-solving", "Communication"]
+  },
+  "projects": [
+    {
+      "id": 1,
+      "title": "Portfolio Revamp",
+      "description": "A modern, interactive portfolio website built with cutting-edge web technologies featuring neon rave aesthetics and smooth animations.",
+      "tech": ["Next.js", "TypeScript", "Tailwind", "three.js", "Framer Motion", "barba.js"],
+      "isReal": true
+    },
+    {
+      "id": 2,
+      "title": "Coming Soon",
+      "description": "An exciting project is in the works. Stay tuned for updates!",
+      "tech": [],
+      "isReal": false
+    },
+    {
+      "id": 3,
+      "title": "Coming Soon",
+      "description": "Another amazing project coming your way soon!",
+      "tech": [],
+      "isReal": false
+    }
+  ]
+}
+

@@ -12,7 +12,7 @@ const config: Config = {
         body: ["var(--font-inter)", "Inter", "sans-serif"]
       },
       colors: {
-        night: "#050508",
+        night: "#0A0E12",
         neon: {
           purple: "#a855f7",
           cyan: "#22d3ee",

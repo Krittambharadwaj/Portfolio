@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import profileData from "../../data/profile.json";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,6 +31,9 @@ const About = () => {
     if (el) cardsRef.current[idx] = el;
   };
 
+  // Rewrite objective into friendly 2-3 line summary
+  const aboutSummary = `I'm an aspiring BCA graduate passionate about software development and problem-solving. I'm seeking an entry-level position where I can apply my knowledge in programming languages, web technologies, and database management to contribute meaningfully to an organization's growth. With strong communication skills and a fresh perspective, I'm ready to bring energy and dedication to every project.`;
+
   return (
     <section id="about" className="relative px-6">
       <div className="mx-auto max-w-5xl space-y-6">
@@ -42,29 +46,38 @@ const About = () => {
             <h2 className="text-2xl font-display font-semibold text-white">Who I Am</h2>
           </div>
         </div>
-        <p className="max-w-3xl text-lg text-white/70">
-          I am a BCA student with strong skills in C, Python, SQL and front-end development. I love
-          building creative, animated and interactive web experiences.
+        <p className="max-w-3xl text-lg text-white/70 leading-relaxed">
+          {aboutSummary}
         </p>
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            { title: "Creative Engineering", copy: "UI that pulses with neon, motion, and story." },
-            { title: "Full Stack Logic", copy: "C, Python, SQL fundamentals to ground the visuals." },
-            { title: "Collaboration", copy: "Clear communication and teamwork to ship fast." }
-          ].map((item, idx) => (
-            <div
-              key={item.title}
-              ref={(el) => setRef(el, idx)}
-              className="glass neon-border relative overflow-hidden rounded-2xl p-5 transition-transform duration-500 hover:-translate-y-1"
-            >
-              <div className="card-veil" />
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                <span className="h-2 w-2 rounded-full bg-neon-blue shadow-neon" />
-              </div>
-              <p className="mt-3 text-sm text-white/65">{item.copy}</p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div
+            ref={(el) => setRef(el, 0)}
+            className="glass neon-border relative overflow-hidden rounded-2xl p-5 transition-transform duration-500 hover:-translate-y-1"
+          >
+            <div className="card-veil" />
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-white">Location</h3>
+              <span className="h-2 w-2 rounded-full bg-neon-blue shadow-neon" />
             </div>
-          ))}
+            <p className="mt-3 text-sm text-white/65">{profileData.location}</p>
+          </div>
+          <div
+            ref={(el) => setRef(el, 1)}
+            className="glass neon-border relative overflow-hidden rounded-2xl p-5 transition-transform duration-500 hover:-translate-y-1"
+          >
+            <div className="card-veil" />
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-white">Education</h3>
+              <span className="h-2 w-2 rounded-full bg-neon-cyan shadow-neon" />
+            </div>
+            <p className="mt-3 text-sm text-white/65">
+              {profileData.education.degree}
+              <br />
+              <span className="text-white/50">{profileData.education.college}</span>
+              <br />
+              <span className="text-xs text-white/40">Expected: {profileData.education.expectedGraduation}</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>

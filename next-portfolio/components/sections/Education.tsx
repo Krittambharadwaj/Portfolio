@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { useRef } from "react";
+import profileData from "../../data/profile.json";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,16 +35,24 @@ const Education = () => {
             <h2 className="text-2xl font-display font-semibold text-white">Timeline</h2>
           </div>
         </div>
-        <div ref={timelineRef} className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+        <div ref={timelineRef} className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur glass neon-border">
+          <div className="card-veil" />
           <div className="absolute left-4 top-6 bottom-6 w-px bg-gradient-to-b from-neon-cyan/60 via-white/30 to-neon-purple/60" />
           <div className="edu-node relative pl-10">
             <div className="absolute left-2 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-neon-cyan shadow-neon" />
-            <p className="text-xs uppercase tracking-[0.2em] text-white/50">Present</p>
-            <h3 className="mt-1 text-xl font-semibold text-white">Arcade Business College</h3>
-            <p className="text-white/70">Bachelor of Computer Applications</p>
-            <p className="mt-3 text-sm text-white/60">
-              Focused on core CS concepts, problem solving, and practical programming across C, Python, and SQL.
-            </p>
+            <p className="text-xs uppercase tracking-[0.2em] text-white/50">Expected Graduation: {profileData.education.expectedGraduation}</p>
+            <h3 className="mt-1 text-xl font-semibold text-white">{profileData.education.college}</h3>
+            <p className="text-white/70">{profileData.education.degree}</p>
+            <div className="mt-4">
+              <p className="text-sm font-medium text-white/80 mb-2">Key Coursework:</p>
+              <div className="flex flex-wrap gap-2">
+                {profileData.education.coursework.map((course, idx) => (
+                  <span key={idx} className="tag text-xs">
+                    {course}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
